@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Антон Силкин — профессиональный иллюзионист с 2014 года. Незабываемые шоу для свадьб, дней рождения, корпоративов и промо-акций. Более 4900 отзывов.">
+  <title>Антон Силкин — Иллюзионист</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mystic: {
+              black: '#0a0a0f',
+              purple: '#1a0a2e',
+              'purple-light': '#2d1b4e',
+              'purple-glow': '#3d2066',
+              gold: '#d4af37',
+              'gold-light': '#e8c547',
+              'gold-dark': '#c9a227',
+            }
+          },
+          fontFamily: {
+            display: ['Cormorant Garamond', 'Georgia', 'serif'],
+            body: ['Montserrat', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'shimmer': 'shimmer 3s ease-in-out infinite',
+            'fade-up': 'fadeUp 1s ease forwards',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            shimmer: {
+              '0%, 100%': { opacity: '0.4' },
+              '50%': { opacity: '1' },
+            },
+            fadeUp: {
+              from: { opacity: '0', transform: 'translateY(30px)' },
+              to: { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .hero,
+    .hero-bg {
+      background-color: #1a0a2e;
+      background-image: linear-gradient(to bottom, rgba(10, 10, 15, 0.38) 0%, rgba(10, 10, 15, 0.48) 50%, rgba(10, 10, 15, 0.58) 100%), url('images/magician-hat.png') !important;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-content h1,
+    .hero-content p {
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (max-width: 768px) {
+      .hero,
+      .hero-bg {
+        background-image: linear-gradient(to bottom, rgba(10, 10, 15, 0.42) 0%, rgba(10, 10, 15, 0.52) 55%, rgba(10, 10, 15, 0.62) 100%), url('images/magician-hat.png') !important;
+        background-position: center 30%;
+      }
+    }
+
+    .nav-scrolled {
+      background: rgba(10, 10, 15, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #e8c547 0%, #d4af37 50%, #c9a227 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e8c547 0%, #d4af37 50%, #c9a227 100%);
+      transition: all 0.35s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-outline-gold {
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      transition: all 0.35s ease;
+    }
+
+    .btn-outline-gold:hover {
+      background: rgba(212, 175, 55, 0.1);
+      border-color: #d4af37;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.15);
+    }
+
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(212, 175, 55, 0.08);
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-auto-flow: dense;
+      align-items: start;
+      gap: 0.875rem;
+    }
+
+    @media (min-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.125rem;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+      }
+
+      .gallery-span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    .gallery-item {
+      cursor: pointer;
+      overflow: hidden;
+      border-radius: 0.875rem;
+      border: 1px solid rgba(212, 175, 55, 0.12);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      min-height: 0;
+      width: 100%;
+    }
+
+    .gallery-item:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55), 0 0 24px rgba(212, 175, 55, 0.12);
+      transform: translateY(-4px);
+    }
+
+    .gallery-item-media {
+      display: block;
+      overflow: hidden;
+      width: 100%;
+      height: 280px;
+      line-height: 0;
+    }
+
+    @media (min-width: 640px) {
+      .gallery-item-media {
+        height: 320px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .gallery-item-media {
+        height: 380px;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .gallery-item-media {
+        height: 420px;
+      }
+    }
+
+    .gallery-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .gallery-item:hover .gallery-img {
+      transform: scale(1.08);
+    }
+
+    .gallery-zoom {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      z-index: 2;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 9999px;
+      background: rgba(10, 10, 15, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.85);
+      transition: all 0.35s ease;
+      pointer-events: none;
+    }
+
+    .gallery-item:hover .gallery-zoom {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .videos-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      .videos-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.75rem;
+      }
+    }
+
+    .video-card {
+      cursor: pointer;
+      transition: transform 0.35s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .video-container {
+      position: relative;
+      border-radius: 0.875rem;
+      overflow: hidden;
+      height: 280px;
+      border: 1px solid rgba(212, 175, 55, 0.12);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    @media (min-width: 640px) {
+      .video-container { height: 320px; }
+    }
+
+    @media (min-width: 1024px) {
+      .video-container { height: 380px; }
+    }
+
+    .video-card:hover .video-container {
+      border-color: rgba(212, 175, 55, 0.45);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55), 0 0 24px rgba(212, 175, 55, 0.1);
+    }
+
+    .video-container video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: filter 0.35s ease, transform 0.65s ease;
+    }
+
+    .video-card:hover .video-container video {
+      filter: brightness(0.7);
+      transform: scale(1.04);
+    }
+
+    .play-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 4.5rem;
+      height: 4.5rem;
+      background: rgba(10, 10, 15, 0.75);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+      transition: all 0.35s ease;
+      pointer-events: none;
+    }
+
+    .video-card:hover .play-overlay {
+      transform: translate(-50%, -50%) scale(1.1);
+      background: rgba(212, 175, 55, 0.2);
+      border-color: rgba(212, 175, 55, 0.7);
+    }
+
+    #video-modal {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    #video-modal.video-modal-visible {
+      opacity: 1;
+    }
+
+    #modal-video {
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(212, 175, 55, 0.15);
+    }
+
+    .lightbox-visible {
+      opacity: 1 !important;
+    }
+
+    .lightbox-visible #lightbox-img {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    #lightbox {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    #lightbox-img {
+      transform: scale(0.94);
+      opacity: 0;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(212, 175, 55, 0.15);
+    }
+
+    #lightbox-img.lightbox-changing {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+
+    .lightbox-btn {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 9999px;
+      background: rgba(10, 10, 15, 0.7);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .lightbox-btn:hover {
+      background: rgba(212, 175, 55, 0.15);
+      border-color: rgba(212, 175, 55, 0.55);
+      color: #fff;
+    }
+
+    .contact-action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 1.125rem 1.5rem;
+      border-radius: 0.875rem;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.35s ease;
+    }
+
+    .contact-action-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .contact-btn-call {
+      background: linear-gradient(135deg, #e8c547 0%, #d4af37 50%, #c9a227 100%);
+      color: #0a0a0f;
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.2);
+    }
+
+    .contact-btn-call:hover {
+      box-shadow: 0 8px 30px rgba(212, 175, 55, 0.35);
+    }
+
+    .contact-btn-telegram {
+      background: rgba(41, 168, 222, 0.12);
+      border: 1px solid rgba(41, 168, 222, 0.45);
+      color: #6ec8f5;
+    }
+
+    .contact-btn-telegram:hover {
+      background: rgba(41, 168, 222, 0.2);
+      border-color: rgba(41, 168, 222, 0.7);
+      color: #fff;
+      box-shadow: 0 8px 25px rgba(41, 168, 222, 0.15);
+    }
+
+    .contact-btn-whatsapp {
+      background: rgba(37, 211, 102, 0.1);
+      border: 1px solid rgba(37, 211, 102, 0.4);
+      color: #5de892;
+    }
+
+    .contact-btn-whatsapp:hover {
+      background: rgba(37, 211, 102, 0.18);
+      border-color: rgba(37, 211, 102, 0.65);
+      color: #fff;
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.12);
+    }
+
+    .contact-info-card {
+      border: 1px solid rgba(212, 175, 55, 0.12);
+      background: rgba(26, 10, 46, 0.35);
+      backdrop-filter: blur(8px);
+    }
+
+    .testimonial-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .testimonial-card::before {
+      content: '\201C';
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 4rem;
+      line-height: 1;
+      color: rgba(212, 175, 55, 0.12);
+      pointer-events: none;
+    }
+
+    .testimonial-card:hover {
+      border-color: rgba(212, 175, 55, 0.35);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45), 0 0 32px rgba(212, 175, 55, 0.06);
+      transform: translateY(-6px);
+    }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 0.2rem;
+      color: #d4af37;
+      font-size: 1.125rem;
+      letter-spacing: 0.05em;
+    }
+
+    .testimonial-avatar {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(45, 27, 78, 0.8));
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #d4af37;
+      flex-shrink: 0;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #d4af37;
+      border-radius: 50%;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: rgba(212, 175, 55, 0.6);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-mystic-black text-gray-200 font-body antialiased overflow-x-hidden">
+
+  <!-- Navbar -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full border border-mystic-gold/40 flex items-center justify-center group-hover:border-mystic-gold transition-colors">
+            <span class="font-display text-xl text-mystic-gold font-bold">АС</span>
+          </div>
+          <span class="font-display text-xl sm:text-2xl text-white group-hover:text-mystic-gold transition-colors hidden sm:block">Антон Силкин</span>
+        </a>
+
+        <ul class="hidden lg:flex items-center gap-8">
+          <li><a href="#home" class="nav-link text-sm tracking-widest uppercase text-gray-300 hover:text-mystic-gold transition-colors">Главная</a></li>
+          <li><a href="#about" class="nav-link text-sm tracking-widest uppercase text-gray-300 hover:text-mystic-gold transition-colors">Обо мне</a></li>
+          <li><a href="#repertoire" class="nav-link text-sm tracking-widest uppercase text-gray-300 hover:text-mystic-gold transition-colors">Репертуар</a></li>
+          <li><a href="#gallery" class="nav-link text-sm tracking-widest uppercase text-gray-300 hover:text-mystic-gold transition-colors">Галерея</a></li>
+          <li><a href="#testimonials" class="nav-link text-sm tracking-widest uppercase text-gray-300 hover:text-mystic-gold transition-colors">Отзывы</a></li>
+          <li><a href="#contacts" class="nav-link text-sm tracking-widest uppercase text-gray-300 hover:text-mystic-gold transition-colors">Контакты</a></li>
+        </ul>
+
+        <a href="#contacts" class="hidden lg:inline-flex btn-gold text-mystic-black font-semibold text-sm px-6 py-2.5 rounded-full tracking-wide">
+          Заказать
+        </a>
+
+        <button id="menu-toggle" class="lg:hidden p-2 text-mystic-gold" aria-label="Открыть меню" aria-expanded="false">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="fixed inset-0 z-40 bg-mystic-black/98 backdrop-blur-lg translate-x-full transition-transform duration-500 lg:hidden">
+    <div class="flex flex-col items-center justify-center h-full gap-8">
+      <a href="#home" class="nav-link font-display text-3xl text-white hover:text-mystic-gold transition-colors">Главная</a>
+      <a href="#about" class="nav-link font-display text-3xl text-white hover:text-mystic-gold transition-colors">Обо мне</a>
+      <a href="#repertoire" class="nav-link font-display text-3xl text-white hover:text-mystic-gold transition-colors">Репертуар</a>
+      <a href="#gallery" class="nav-link font-display text-3xl text-white hover:text-mystic-gold transition-colors">Галерея</a>
+      <a href="#testimonials" class="nav-link font-display text-3xl text-white hover:text-mystic-gold transition-colors">Отзывы</a>
+      <a href="#contacts" class="nav-link font-display text-3xl text-white hover:text-mystic-gold transition-colors">Контакты</a>
+      <a href="#contacts" class="btn-gold text-mystic-black font-semibold px-8 py-3 rounded-full mt-4">Заказать выступление</a>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section id="home" class="hero hero-bg relative min-h-screen flex items-center justify-center">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="sparkle top-[20%] left-[15%]" style="animation-delay: 0s"></div>
+      <div class="sparkle top-[35%] right-[20%]" style="animation-delay: 1s"></div>
+      <div class="sparkle bottom-[30%] left-[25%]" style="animation-delay: 2s"></div>
+      <div class="sparkle top-[60%] right-[30%]" style="animation-delay: 0.5s"></div>
+    </div>
+
+    <div class="hero-content relative z-10 text-center px-4 sm:px-6 max-w-4xl mx-auto pt-20">
+      <p class="text-mystic-gold tracking-[0.3em] uppercase text-sm mb-6 animate-fade-up opacity-0" style="animation-delay: 0.2s; animation-fill-mode: forwards;">Иллюзионист · Маг · Артист</p>
+      <h1 class="font-display text-5xl sm:text-7xl md:text-8xl font-bold text-white mb-6 leading-tight animate-fade-up opacity-0" style="animation-delay: 0.4s; animation-fill-mode: forwards;">
+        Антон <span class="gold-gradient-text">Силкин</span>
+      </h1>
+      <p class="text-lg sm:text-xl md:text-2xl text-gray-300 font-light mb-10 max-w-3xl mx-auto leading-relaxed animate-fade-up opacity-0" style="animation-delay: 0.6s; animation-fill-mode: forwards;">
+        Профессиональный иллюзионист&nbsp;|&nbsp;Незабываемые шоу для свадьб, дней рождения, корпоративов и промо-акций
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-up opacity-0" style="animation-delay: 0.8s; animation-fill-mode: forwards;">
+        <a href="#contacts" class="btn-gold inline-flex items-center justify-center text-mystic-black font-semibold px-8 py-4 rounded-full text-base tracking-wide">
+          Заказать выступление
+        </a>
+        <a href="#repertoire" class="btn-outline-gold inline-flex items-center justify-center text-mystic-gold font-medium px-8 py-4 rounded-full text-base tracking-wide">
+          Посмотреть шоу
+        </a>
+      </div>
+    </div>
+
+    <a href="#about" class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float text-mystic-gold/60 hover:text-mystic-gold transition-colors" aria-label="Прокрутить вниз">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7"/>
+      </svg>
+    </a>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-24 sm:py-32 relative">
+    <div class="absolute inset-0 bg-gradient-to-b from-mystic-black via-mystic-purple/30 to-mystic-black"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="section-divider mb-16 max-w-xs mx-auto"></div>
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div class="reveal">
+          <p class="text-mystic-gold tracking-[0.25em] uppercase text-sm mb-4">Обо мне</p>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold text-white mb-6">
+            Эмоции, которые <span class="gold-gradient-text">запоминаются</span> навсегда
+          </h2>
+          <p class="text-gray-400 leading-relaxed mb-6">
+            Антон Силкин — профессиональный иллюзионист с 12-летним опытом (работает с 2014 года). Создаю яркие, современные и очень эмоциональные шоу, где гости активно участвуют и получают незабываемые впечатления.
+          </p>
+          <p class="text-gray-400 leading-relaxed mb-6">
+            Выступаю на свадьбах, днях рождения, корпоративах и промо-акциях. Работаю с юридическими лицами, предоставляю все закрывающие документы. Паспорт проверен.
+          </p>
+          <p class="text-gray-400 leading-relaxed mb-8">
+            Более <span class="text-mystic-gold font-medium">4900 отзывов</span> — доверие, которое подтверждает качество каждого выступления.
+          </p>
+          <div class="grid grid-cols-3 gap-6">
+            <div class="text-center p-4 rounded-xl border border-mystic-gold/10 bg-mystic-purple/20 card-hover">
+              <p class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">12</p>
+              <p class="text-xs sm:text-sm text-gray-500 mt-1">лет опыта</p>
+            </div>
+            <div class="text-center p-4 rounded-xl border border-mystic-gold/10 bg-mystic-purple/20 card-hover">
+              <p class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">4900+</p>
+              <p class="text-xs sm:text-sm text-gray-500 mt-1">отзывов</p>
+            </div>
+            <div class="text-center p-4 rounded-xl border border-mystic-gold/10 bg-mystic-purple/20 card-hover">
+              <p class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">2014</p>
+              <p class="text-xs sm:text-sm text-gray-500 mt-1">год начала</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-2 relative">
+          <div class="aspect-[4/5] rounded-2xl overflow-hidden border border-mystic-gold/20 shadow-2xl shadow-mystic-purple/30">
+            <div class="w-full h-full bg-gradient-to-br from-mystic-purple-light via-mystic-purple to-mystic-black flex items-center justify-center">
+              <div class="text-center p-8">
+                <div class="w-32 h-32 mx-auto mb-6 rounded-full border-2 border-mystic-gold/30 flex items-center justify-center">
+                  <span class="font-display text-5xl gold-gradient-text">АС</span>
+                </div>
+                <p class="font-display text-2xl text-white">Антон Силкин</p>
+                <p class="text-mystic-gold/70 mt-2 text-sm tracking-widest uppercase">Illusionist</p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -bottom-4 -right-4 w-24 h-24 border border-mystic-gold/20 rounded-xl -z-10"></div>
+          <div class="absolute -top-4 -left-4 w-24 h-24 border border-mystic-gold/10 rounded-xl -z-10"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Repertoire -->
+  <section id="repertoire" class="py-24 sm:py-32 bg-mystic-purple/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <p class="text-mystic-gold tracking-[0.25em] uppercase text-sm mb-4">Репертуар</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold text-white">
+          Номера и <span class="gold-gradient-text">иллюзии</span>
+        </h2>
+        <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Грандиозные иллюзии, интерактив с гостями и номера, от которых зал замирает — соберу программу под ваш праздник</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <article class="reveal reveal-delay-1 card-hover rounded-2xl border border-mystic-gold/10 bg-mystic-black/60 p-8 backdrop-blur-sm">
+          <div class="w-14 h-14 rounded-xl bg-mystic-gold/10 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-mystic-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+          </div>
+          <h3 class="font-display text-2xl text-white mb-3">Левитация человека</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-4">Человек парит в воздухе прямо перед глазами зрителей — главный wow-момент вечера. Зал замирает, камеры включаются, эмоции на пике.</p>
+          <span class="text-mystic-gold text-sm font-medium">флагманский номер</span>
+        </article>
+
+        <article class="reveal reveal-delay-2 card-hover rounded-2xl border border-mystic-gold/10 bg-mystic-black/60 p-8 backdrop-blur-sm">
+          <div class="w-14 h-14 rounded-xl bg-mystic-gold/10 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-mystic-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+          </div>
+          <h3 class="font-display text-2xl text-white mb-3">Полёт стола и предметов</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-4">Стол, реквизит и предметы оживают и парят в пространстве. Масштабная сценическая иллюзия, которая потрясает даже искушённую публику.</p>
+          <span class="text-mystic-gold text-sm font-medium">грандиозная иллюзия</span>
+        </article>
+
+        <article class="reveal reveal-delay-3 card-hover rounded-2xl border border-mystic-gold/10 bg-mystic-black/60 p-8 backdrop-blur-sm">
+          <div class="w-14 h-14 rounded-xl bg-mystic-gold/10 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-mystic-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <h3 class="font-display text-2xl text-white mb-3">Чтение мыслей</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-4">Угадываю слова, числа и образы гостей — каждый становится героем шоу. Интерактивный ментализм, от которого невозможно оторваться.</p>
+          <span class="text-mystic-gold text-sm font-medium">интерактив с залом</span>
+        </article>
+
+        <article class="reveal card-hover rounded-2xl border border-mystic-gold/10 bg-mystic-black/60 p-8 backdrop-blur-sm">
+          <div class="w-14 h-14 rounded-xl bg-mystic-gold/10 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-mystic-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          </div>
+          <h3 class="font-display text-2xl text-white mb-3">Фокусы с картами</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-4">Виртуозная работа с колодой: карты появляются, исчезают и меняются в руках зрителей. Элегантная магия, которая держит внимание от первой до последней секунды.</p>
+          <span class="text-mystic-gold text-sm font-medium">классика в современной подаче</span>
+        </article>
+
+        <article class="reveal reveal-delay-1 card-hover rounded-2xl border border-mystic-gold/10 bg-mystic-black/60 p-8 backdrop-blur-sm">
+          <div class="w-14 h-14 rounded-xl bg-mystic-gold/10 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-mystic-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          </div>
+          <h3 class="font-display text-2xl text-white mb-3">Живые иллюзии</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-4">Кролик и другие животные появляются и исчезают на глазах у публики. Тёплый, эмоциональный номер — восторг у детей и восхищение у взрослых.</p>
+          <span class="text-mystic-gold text-sm font-medium">для всей семьи</span>
+        </article>
+
+        <article class="reveal reveal-delay-2 card-hover rounded-2xl border border-mystic-gold/10 bg-mystic-black/60 p-8 backdrop-blur-sm">
+          <div class="w-14 h-14 rounded-xl bg-mystic-gold/10 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-mystic-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+          </div>
+          <h3 class="font-display text-2xl text-white mb-3">Шоу под ключ</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-4">Комбинированный формат: микромагия Welcome у гостей и полноценное иллюзионное шоу на сцене. Идеально для свадьб, корпоративов и промо-акций.</p>
+          <span class="text-mystic-gold text-sm font-medium">микромагия + сценическое шоу</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="py-24 sm:py-32 bg-gradient-to-b from-mystic-black via-mystic-purple/10 to-mystic-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <p class="text-mystic-gold tracking-[0.25em] uppercase text-sm mb-4">Галерея</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold text-white">
+          Фото с <span class="gold-gradient-text">выступлений</span>
+        </h2>
+        <p class="text-gray-400 mt-4 max-w-xl mx-auto">Левитации, иллюзии и эмоции гостей — настоящая магия в кадре</p>
+      </div>
+
+      <div class="gallery-grid reveal">
+        <!-- Desktop row 1: two wide photos -->
+        <div class="gallery-item gallery-item--wide gallery-span-2" tabindex="0" role="button" data-src="images/7.jpg" data-alt="Фото с выступления">
+          <div class="gallery-item-media"><img src="images/7.jpg" alt="Фото с выступления" class="gallery-img" loading="lazy"></div>
+          <span class="gallery-zoom text-mystic-gold" aria-hidden="true"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg></span>
+        </div>
+        <div class="gallery-item gallery-item--wide gallery-span-2" tabindex="0" role="button" data-src="images/8.jpg" data-alt="Фото с выступления">
+          <div class="gallery-item-media"><img src="images/8.jpg" alt="Фото с выступления" class="gallery-img" loading="lazy"></div>
+          <span class="gallery-zoom text-mystic-gold" aria-hidden="true"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg></span>
+        </div>
+        <!-- Desktop row 2: four portraits -->
+        <div class="gallery-item gallery-item--portrait" tabindex="0" role="button" data-src="images/1.jpg" data-alt="Фото с выступления">
+          <div class="gallery-item-media"><img src="images/1.jpg" alt="Фото с выступления" class="gallery-img" loading="lazy"></div>
+          <span class="gallery-zoom text-mystic-gold" aria-hidden="true"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg></span>
+        </div>
+        <div class="gallery-item gallery-item--portrait" tabindex="0" role="button" data-src="images/3.jpg" data-alt="Фото с выступления">
+          <div class="gallery-item-media"><img src="images/3.jpg" alt="Фото с выступления" class="gallery-img" loading="lazy"></div>
+          <span class="gallery-zoom text-mystic-gold" aria-hidden="true"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg></span>
+        </div>
+        <div class="gallery-item gallery-item--portrait" tabindex="0" role="button" data-src="images/4.jpg" data-alt="Фото с выступления">
+          <div class="gallery-item-media"><img src="images/4.jpg" alt="Фото с выступления" class="gallery-img" loading="lazy"></div>
+          <span class="gallery-zoom text-mystic-gold" aria-hidden="true"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg></span>
+        </div>
+        <div class="gallery-item gallery-item--portrait" tabindex="0" role="button" data-src="images/9.jpg" data-alt="Фото с выступления">
+          <div class="gallery-item-media"><img src="images/9.jpg" alt="Фото с выступления" class="gallery-img" loading="lazy"></div>
+          <span class="gallery-zoom text-mystic-gold" aria-hidden="true"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg></span>
+        </div>
+        <!-- Desktop row 3: wide + portrait + landscape -->
+        <div class="gallery-item gallery-item--wide gallery-span-2" tabindex="0" role="button" data-src="images/5.jpg" data-alt="Фото с выступления">
+          <div class="gallery-item-media"><img src="images/5.jpg" alt="Фото с выступления" class="gallery-img" loading="lazy"></div>
+          <span class="gallery-zoom text-mystic-gold" aria-hidden="true"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg></span>
+        </div>
+        <div class="gallery-item gallery-item--portrait" tabindex="0" role="button" data-src="images/12.jpg" data-alt="Фото с выступления">
+          <div class="gallery-item-media"><img src="images/12.jpg" alt="Фото с выступления" class="gallery-img" loading="lazy"></div>
+          <span class="gallery-zoom text-mystic-gold" aria-hidden="true"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg></span>
+        </div>
+        <div class="gallery-item gallery-item--landscape" tabindex="0" role="button" data-src="images/2.jpg" data-alt="Фото с выступления">
+          <div class="gallery-item-media"><img src="images/2.jpg" alt="Фото с выступления" class="gallery-img" loading="lazy"></div>
+          <span class="gallery-zoom text-mystic-gold" aria-hidden="true"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg></span>
+        </div>
+        <!-- Desktop row 4: wide + two landscapes -->
+        <div class="gallery-item gallery-item--wide gallery-span-2" tabindex="0" role="button" data-src="images/11.jpg" data-alt="Фото с выступления">
+          <div class="gallery-item-media"><img src="images/11.jpg" alt="Фото с выступления" class="gallery-img" loading="lazy"></div>
+          <span class="gallery-zoom text-mystic-gold" aria-hidden="true"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg></span>
+        </div>
+        <div class="gallery-item gallery-item--landscape" tabindex="0" role="button" data-src="images/10.jpg" data-alt="Фото с выступления">
+          <div class="gallery-item-media"><img src="images/10.jpg" alt="Фото с выступления" class="gallery-img" loading="lazy"></div>
+          <span class="gallery-zoom text-mystic-gold" aria-hidden="true"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg></span>
+        </div>
+        <div class="gallery-item gallery-item--landscape" tabindex="0" role="button" data-src="images/6.jpg" data-alt="Фото с выступления">
+          <div class="gallery-item-media"><img src="images/6.jpg" alt="Фото с выступления" class="gallery-img" loading="lazy"></div>
+          <span class="gallery-zoom text-mystic-gold" aria-hidden="true"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg></span>
+        </div>
+      </div>
+
+      <div class="mt-20 pt-16 border-t border-mystic-gold/10 reveal">
+        <h3 class="font-display text-2xl sm:text-3xl text-white text-center mb-3">
+          Видео с <span class="gold-gradient-text">выступлений</span>
+        </h3>
+        <p class="text-gray-400 text-center mb-10 max-w-lg mx-auto text-sm sm:text-base">Нажмите на видео, чтобы открыть в полноэкранном режиме</p>
+
+        <div class="videos-row">
+          <article class="video-card" tabindex="0" role="button" data-video="images/anton-silkin-illusionist.mp4" data-title="Участие в съёмках для Semenov караоке-бар">
+            <div class="video-container">
+              <video src="images/anton-silkin-illusionist.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+              <div class="play-overlay" aria-hidden="true">
+                <svg width="26" height="30" viewBox="0 0 24 28" fill="none"><path d="M22 14L4 26V2L22 14Z" fill="#d4af37"/></svg>
+              </div>
+            </div>
+            <p class="text-center mt-4 text-gray-300 text-sm sm:text-base font-medium leading-snug">Участие в съёмках для Semenov караоке-бар</p>
+          </article>
+
+          <article class="video-card" tabindex="0" role="button" data-video="images/Anton-silkin-2015.mp4" data-title="Выступление на юбилее, 2015 год">
+            <div class="video-container">
+              <video src="images/Anton-silkin-2015.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+              <div class="play-overlay" aria-hidden="true">
+                <svg width="26" height="30" viewBox="0 0 24 28" fill="none"><path d="M22 14L4 26V2L22 14Z" fill="#d4af37"/></svg>
+              </div>
+            </div>
+            <p class="text-center mt-4 text-gray-300 text-sm sm:text-base font-medium leading-snug">Выступление на юбилее, 2015 год</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="hidden fixed inset-0 z-[100] items-center justify-center bg-mystic-black/96 backdrop-blur-md p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+    <button id="lightbox-close" class="lightbox-btn absolute top-4 right-4 sm:top-8 sm:right-8 text-mystic-gold z-10" aria-label="Закрыть">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <button id="lightbox-prev" class="lightbox-btn absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 text-mystic-gold z-10" aria-label="Предыдущее">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <button id="lightbox-next" class="lightbox-btn absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 text-mystic-gold z-10" aria-label="Следующее">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <figure id="lightbox-figure" class="max-w-6xl w-full max-h-[90vh] flex flex-col items-center relative z-[1]">
+      <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[78vh] object-contain rounded-lg">
+      <figcaption class="mt-5 text-center w-full">
+        <p id="lightbox-counter" class="text-gray-500 text-sm tracking-widest"></p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Video modal -->
+  <div id="video-modal" class="hidden fixed inset-0 z-[100] items-center justify-center bg-mystic-black/96 backdrop-blur-md p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Просмотр видео">
+    <button id="video-modal-close" class="lightbox-btn absolute top-4 right-4 sm:top-8 sm:right-8 text-mystic-gold z-10" aria-label="Закрыть">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <div id="video-modal-inner" class="relative w-full max-w-4xl z-[1]">
+      <video id="modal-video" controls playsinline class="w-full max-h-[80vh] rounded-xl bg-black"></video>
+      <p id="video-modal-title" class="text-mystic-gold font-display text-lg sm:text-xl text-center mt-5"></p>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="py-24 sm:py-32 bg-mystic-purple/20 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-mystic-purple/10 to-transparent pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <p class="text-mystic-gold tracking-[0.25em] uppercase text-sm mb-4">Отзывы</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold text-white">
+          Что говорят <span class="gold-gradient-text">зрители</span>
+        </h2>
+        <p class="text-gray-400 mt-4 max-w-lg mx-auto">Более 4900 отзывов — вот несколько из них</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
+        <blockquote class="reveal reveal-delay-1 testimonial-card card-hover rounded-2xl border border-mystic-gold/10 bg-mystic-black/55 backdrop-blur-sm p-8">
+          <div class="testimonial-stars mb-5" aria-label="5 из 5 звёзд"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="text-gray-300 leading-relaxed mb-8 flex-grow relative z-[1]">Опытный специалист: максимальное вовлечение гостей, профессиональная работа. После шоу-левитации гости еще сутки обсуждали, как это получилось! Все в восторге.</p>
+          <footer class="flex items-center gap-3 mt-auto relative z-[1] pt-5 border-t border-mystic-gold/10">
+            <div class="testimonial-avatar" aria-hidden="true">Е</div>
+            <div>
+              <p class="text-white font-medium">Екатерина</p>
+              <p class="text-gray-500 text-sm">Шоу-левитация</p>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="reveal reveal-delay-2 testimonial-card card-hover rounded-2xl border border-mystic-gold/10 bg-mystic-black/55 backdrop-blur-sm p-8">
+          <div class="testimonial-stars mb-5" aria-label="5 из 5 звёзд"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="text-gray-300 leading-relaxed mb-8 flex-grow relative z-[1]">Приглашали Антона на день рождения — молодежь была в восторге! Атмосфера волшебства и погружения в сказку. Приятное общение, приехал заранее и взял все организационные вопросы на себя. Спасибо!</p>
+          <footer class="flex items-center gap-3 mt-auto relative z-[1] pt-5 border-t border-mystic-gold/10">
+            <div class="testimonial-avatar" aria-hidden="true">Н</div>
+            <div>
+              <p class="text-white font-medium">Наталья И.</p>
+              <p class="text-gray-500 text-sm">День рождения</p>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="reveal reveal-delay-3 testimonial-card card-hover rounded-2xl border border-mystic-gold/10 bg-mystic-black/55 backdrop-blur-sm p-8">
+          <div class="testimonial-stars mb-5" aria-label="5 из 5 звёзд"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="text-gray-300 leading-relaxed mb-8 flex-grow relative z-[1]">Приглашали на детский день рождения. Фокусы понравились и детям, и взрослым. Очень профессионально, насыщенная программа. Антон отлично взаимодействовал с детьми. Однозначно рекомендуем!</p>
+          <footer class="flex items-center gap-3 mt-auto relative z-[1] pt-5 border-t border-mystic-gold/10">
+            <div class="testimonial-avatar" aria-hidden="true">Е</div>
+            <div>
+              <p class="text-white font-medium">Елена Б.</p>
+              <p class="text-gray-500 text-sm">Детский день рождения</p>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="reveal testimonial-card card-hover rounded-2xl border border-mystic-gold/10 bg-mystic-black/55 backdrop-blur-sm p-8">
+          <div class="testimonial-stars mb-5" aria-label="5 из 5 звёзд"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="text-gray-300 leading-relaxed mb-8 flex-grow relative z-[1]">Антонио теперь мой кумир! Лучший день рождения. Гости были в шоке от трюков. Артистизм на высоте. Если выбираете — останавливайте выбор на Антоне, мастер своего дела!</p>
+          <footer class="flex items-center gap-3 mt-auto relative z-[1] pt-5 border-t border-mystic-gold/10">
+            <div class="testimonial-avatar" aria-hidden="true">Е</div>
+            <div>
+              <p class="text-white font-medium">Екатерина Вундер</p>
+              <p class="text-gray-500 text-sm">День рождения</p>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="reveal reveal-delay-1 testimonial-card card-hover rounded-2xl border border-mystic-gold/10 bg-mystic-black/55 backdrop-blur-sm p-8">
+          <div class="testimonial-stars mb-5" aria-label="5 из 5 звёзд"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="text-gray-300 leading-relaxed mb-8 flex-grow relative z-[1]">Прекрасное выступление, все гости в восторге! Антон сделал всё под ключ — сам связывался с рестораном и согласовывал детали. Незабываемые впечатления!</p>
+          <footer class="flex items-center gap-3 mt-auto relative z-[1] pt-5 border-t border-mystic-gold/10">
+            <div class="testimonial-avatar" aria-hidden="true">Р</div>
+            <div>
+              <p class="text-white font-medium">Роман Королев</p>
+              <p class="text-gray-500 text-sm">Праздник в ресторане</p>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="reveal reveal-delay-2 testimonial-card card-hover rounded-2xl border border-mystic-gold/10 bg-mystic-black/55 backdrop-blur-sm p-8">
+          <div class="testimonial-stars mb-5" aria-label="5 из 5 звёзд"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="text-gray-300 leading-relaxed mb-8 flex-grow relative z-[1]">Антон, спасибо тебе за чудесный вечер. Шоу-программа — это отдельное произведение фантастики. Восторг был у всех гостей, а особенно у именинника!!!</p>
+          <footer class="flex items-center gap-3 mt-auto relative z-[1] pt-5 border-t border-mystic-gold/10">
+            <div class="testimonial-avatar" aria-hidden="true">Н</div>
+            <div>
+              <p class="text-white font-medium">Натусик Т.</p>
+              <p class="text-gray-500 text-sm">День рождения</p>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section id="contacts" class="py-24 sm:py-32 bg-gradient-to-b from-mystic-black via-mystic-purple/15 to-mystic-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <p class="text-mystic-gold tracking-[0.25em] uppercase text-sm mb-4">Контакты</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold text-white">
+          Заказать <span class="gold-gradient-text">выступление</span>
+        </h2>
+        <p class="text-gray-400 mt-4 max-w-xl mx-auto">Позвоните, напишите в Telegram или WhatsApp — отвечу в ближайшее время</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+        <div class="reveal space-y-6">
+          <div class="grid sm:grid-cols-1 gap-3">
+            <a href="tel:+79260555506" class="contact-action-btn contact-btn-call">
+              <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              Позвонить: +7 (926) 055-55-06
+            </a>
+            <a href="https://t.me/booking_magician" target="_blank" rel="noopener noreferrer" class="contact-action-btn contact-btn-telegram">
+              <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              Написать в Telegram: @booking_magician
+            </a>
+            <a href="https://wa.me/79260555506" target="_blank" rel="noopener noreferrer" class="contact-action-btn contact-btn-whatsapp">
+              <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              WhatsApp: +7 (926) 055-55-06
+            </a>
+          </div>
+
+          <div class="contact-info-card rounded-2xl p-6 sm:p-8 space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-mystic-gold/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-mystic-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              </div>
+              <div>
+                <h3 class="text-white font-medium mb-1">Телефон / WhatsApp</h3>
+                <a href="tel:+79260555506" class="text-gray-300 hover:text-mystic-gold transition-colors text-lg">+7 (926) 055-55-06</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-mystic-gold/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-mystic-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              </div>
+              <div>
+                <h3 class="text-white font-medium mb-1">Telegram</h3>
+                <a href="https://t.me/booking_magician" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-mystic-gold transition-colors text-lg">@booking_magician</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-mystic-gold/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-mystic-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <h3 class="text-white font-medium mb-1">География</h3>
+                <p class="text-gray-400 leading-relaxed">Москва и Московская область<br><span class="text-gray-500 text-sm">Работаю дистанционно по договорённости</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-2">
+          <form id="booking-form" class="rounded-2xl border border-mystic-gold/15 bg-mystic-purple/10 p-8 sm:p-10 backdrop-blur-sm shadow-xl shadow-mystic-black/40">
+            <div class="mb-8 pb-6 border-b border-mystic-gold/10">
+              <h3 class="font-display text-2xl text-white mb-2">Оставить заявку</h3>
+              <p class="text-gray-500 text-sm">Заполните форму — перезвоню для обсуждения программы</p>
+            </div>
+
+            <div id="form-success" class="hidden mb-6 p-4 rounded-xl bg-mystic-gold/10 border border-mystic-gold/30 text-mystic-gold text-center">
+              Спасибо! Заявка отправлена. Свяжусь с вами в ближайшее время.
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5 mb-5">
+              <div>
+                <label for="name" class="block text-sm text-gray-400 mb-2">Имя *</label>
+                <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-xl bg-mystic-black/60 border border-mystic-gold/15 text-white placeholder-gray-600 transition-colors" placeholder="Ваше имя">
+              </div>
+              <div>
+                <label for="phone" class="block text-sm text-gray-400 mb-2">Телефон *</label>
+                <input type="tel" id="phone" name="phone" required class="w-full px-4 py-3 rounded-xl bg-mystic-black/60 border border-mystic-gold/15 text-white placeholder-gray-600 transition-colors" placeholder="+7 (___) ___-__-__">
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <label for="email" class="block text-sm text-gray-400 mb-2">Email</label>
+              <input type="email" id="email" name="email" class="w-full px-4 py-3 rounded-xl bg-mystic-black/60 border border-mystic-gold/15 text-white placeholder-gray-600 transition-colors" placeholder="email@example.com">
+            </div>
+
+            <div class="mb-5">
+              <label for="event-type" class="block text-sm text-gray-400 mb-2">Тип мероприятия</label>
+              <select id="event-type" name="event-type" class="w-full px-4 py-3 rounded-xl bg-mystic-black/60 border border-mystic-gold/15 text-white transition-colors">
+                <option value="">Выберите формат</option>
+                <option value="gala">Гала-шоу</option>
+                <option value="kids">Детское шоу</option>
+                <option value="corporate">Корпоратив</option>
+                <option value="wedding">Свадьба</option>
+                <option value="closeup">Close-up</option>
+                <option value="workshop">Мастер-класс</option>
+                <option value="other">Другое</option>
+              </select>
+            </div>
+
+            <div class="mb-5">
+              <label for="date" class="block text-sm text-gray-400 mb-2">Дата мероприятия</label>
+              <input type="date" id="date" name="date" class="w-full px-4 py-3 rounded-xl bg-mystic-black/60 border border-mystic-gold/15 text-white transition-colors">
+            </div>
+
+            <div class="mb-8">
+              <label for="message" class="block text-sm text-gray-400 mb-2">Сообщение</label>
+              <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 rounded-xl bg-mystic-black/60 border border-mystic-gold/15 text-white placeholder-gray-600 transition-colors resize-none" placeholder="Расскажите о мероприятии..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-gold w-full text-mystic-black font-semibold py-4 rounded-xl text-base tracking-wide">
+              Отправить заявку
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 border-t border-mystic-gold/10 bg-mystic-black/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div class="text-center lg:text-left">
+          <p class="font-display text-xl text-white mb-1">Антон <span class="text-mystic-gold">Силкин</span></p>
+          <p class="text-gray-500 text-sm">Профессиональный иллюзионист · Москва и МО</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-8">
+          <a href="tel:+79260555506" class="text-gray-400 hover:text-mystic-gold transition-colors text-sm sm:text-base">+7 (926) 055-55-06</a>
+          <a href="https://t.me/booking_magician" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-mystic-gold transition-colors text-sm sm:text-base">Telegram @booking_magician</a>
+        </div>
+
+        <p class="text-gray-600 text-sm text-center lg:text-right">&copy; 2026 Антон Силкин</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
